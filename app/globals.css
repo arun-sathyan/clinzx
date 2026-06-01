@@ -1,26 +1,162 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-clzx-midnight: #070D1B;
+  --color-clzx-navy: #0B1629;
+  --color-clzx-blue: #1246A0;
+  --color-clzx-blue-light: #1A5FC8;
+  --color-clzx-teal: #00C6B3;
+  --color-clzx-teal-glow: #00E5CF;
+  --color-clzx-gold: #F5A623;
+  --color-clzx-white: #FFFFFF;
+  --color-clzx-off-white: #F5F8FF;
+  --color-clzx-gray-100: #EDF1FA;
+  --color-clzx-gray-200: #D4DCF0;
+  --color-clzx-gray-400: #8A97BA;
+  --color-clzx-gray-600: #4A5578;
+  --color-clzx-gray-800: #1E2742;
+  --color-clzx-success: #10B981;
+
+  --font-jakarta: var(--font-plus-jakarta-sans);
+  --font-inter: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --clzx-midnight: #070D1B;
+  --clzx-navy: #0B1629;
+  --clzx-blue: #1246A0;
+  --clzx-teal: #00C6B3;
+  --clzx-teal-glow: #00E5CF;
+  --clzx-gold: #F5A623;
+  --clzx-off-white: #F5F8FF;
+  --clzx-gray-400: #8A97BA;
+  --clzx-gray-600: #4A5578;
+  --clzx-gray-800: #1E2742;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #1E2742;
+  font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #070D1B;
+}
+::-webkit-scrollbar-thumb {
+  background: #00C6B3;
+  border-radius: 3px;
+}
+
+/* Animations */
+@keyframes float-orb {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0.6; }
+  33%       { transform: translateY(-30px) translateX(15px); opacity: 0.8; }
+  66%       { transform: translateY(15px) translateX(-10px); opacity: 0.5; }
+}
+
+@keyframes float-card {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50%       { transform: translateY(-12px) rotate(-2deg); }
+}
+
+@keyframes float-card-2 {
+  0%, 100% { transform: translateY(0px) rotate(1deg); }
+  50%       { transform: translateY(-10px) rotate(1deg); }
+}
+
+@keyframes float-card-3 {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50%       { transform: translateY(-14px) rotate(-1deg); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes bounce-arrow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 198, 179, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(0, 198, 179, 0.6); }
+}
+
+.orb-1 { animation: float-orb 8s ease-in-out infinite; }
+.orb-2 { animation: float-orb 11s ease-in-out infinite reverse; }
+
+.hero-card-1 { animation: float-card 4s ease-in-out infinite; }
+.hero-card-2 { animation: float-card-2 4s ease-in-out infinite 1s; }
+.hero-card-3 { animation: float-card-3 4s ease-in-out infinite 2s; }
+
+.scroll-arrow { animation: bounce-arrow 1.5s ease-in-out infinite; }
+
+.marquee-track { animation: marquee 25s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+
+.pricing-featured { animation: pulse-glow 3s ease-in-out infinite; }
+
+/* Grid overlay */
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Teal glow orb */
+.teal-glow-orb {
+  background: radial-gradient(circle, rgba(0, 198, 179, 0.25) 0%, transparent 70%);
+  filter: blur(40px);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #00C6B3, #00E5CF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* WhatsApp mockup */
+.chat-bubble-in {
+  background: #1E2742;
+  border-radius: 18px 18px 18px 4px;
+}
+.chat-bubble-out {
+  background: #00C6B3;
+  border-radius: 18px 18px 4px 18px;
+}
+
+/* Step connector */
+.step-connector {
+  background: repeating-linear-gradient(
+    90deg,
+    #00C6B3 0,
+    #00C6B3 8px,
+    transparent 8px,
+    transparent 16px
+  );
 }
